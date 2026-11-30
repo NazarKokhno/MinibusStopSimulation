@@ -2,11 +2,7 @@
 #include <stdexcept>
 #include <cstdlib>
 #include <algorithm>
-#include <ctime>
-#include "Queue.h"
-#include "Passenger.h"
 #include "BusStop.h"
-#include "Minibus.h"
 
 
 
@@ -17,9 +13,9 @@ BusStop::BusStop(double avg_interarrival_time,
     Passengers(100) 
 {
     if (avg_interarrival_time <= 0)
-        throw std::invalid_argument("Average passenger arrival time must be greater than zero");
+        throw std::invalid_argument("The average passenger arrival time must be greater than zero");
     if (avg_bus_headway <= 0)
-        throw std::invalid_argument("Average minibus headway must be greater than zero");
+        throw std::invalid_argument("The average minibus headway must be greater than zero");
 }
 
 BusStop::~BusStop()
@@ -46,10 +42,6 @@ void BusStop::AddPassenger(double arrivalTime)
 
     delete[] PassengerArrivalTimes;
     PassengerArrivalTimes = newArray;
-
-  /*  cout << "\nShow queue \n----------" << endl;
-    Passengers.show();
-    cout << "\n----------" << endl;*/
 
     PassengerCount++;
 }
@@ -114,7 +106,7 @@ double BusStop::CalculateAverageWaitingTime() const
 {
     
     if (BoardingCount <= 0)
-        throw std::runtime_error("Cannot calculate average waiting time: no passengers boarded");
+        throw std::runtime_error("Cannot calculate the average waiting time: no passengers have boarded");
     
     double sum = 0;
 

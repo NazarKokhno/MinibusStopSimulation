@@ -31,7 +31,7 @@ public:
     
     void BoardPassengers(Minibus& minibus);
 
-    void ArriveMinibus(double arrivialTime);
+    void ArriveMinibus(double arrivalTime);
   
     double CalculateAverageWaitingTime() const;
     

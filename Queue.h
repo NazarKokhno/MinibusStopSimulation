@@ -1,7 +1,5 @@
 #pragma once
 #include <stdexcept>
-#include <iostream>
-
 
 template <typename T>
 class Queue
@@ -29,8 +27,6 @@ public:
 
     int size() const;
     void clear();
-
-    void show();
 };
 
 template <typename T>

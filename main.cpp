@@ -2,9 +2,6 @@
 #include <cstdlib>
 #include <ctime>
 #include <exception>
-#include "Passenger.h"
-#include "Queue.h"
-#include "Minibus.h"
 #include "BusStop.h"
 
 using namespace std;
@@ -15,7 +12,7 @@ int main()
 
     try
     {
-        BusStop stop(1, 11, false);
+        BusStop stop(5, 10, false);
         stop.RunSimulation(120);
         stop.DisplayStatistics();
     }
