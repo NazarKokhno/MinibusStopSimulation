@@ -10,16 +10,18 @@ private:
     std::queue<Passenger> Passengers;
     double avg_interarrival_time;
     double avg_bus_headway;
+    int freeSeats;
     
     int PassengerCount = 0;
     int BoardingCount = 0;
     int MinibusCount = 0;
     double TotalWaitingTime = 0;
+    int MaxQueueLength = 0;
 
     bool isTerminal;
 public:
     BusStop(double avg_interarrival_time,
-        double avg_bus_headway, bool isterminal);
+        double avg_bus_headway, bool isterminal,int freeSeats);
     BusStop& operator=(const BusStop&) = delete;
     BusStop(const BusStop&) = delete;
     

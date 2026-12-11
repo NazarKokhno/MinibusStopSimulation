@@ -1,21 +1,22 @@
 #include <iostream>
 #include <stdexcept>
-#include <cstdlib>
 #include <algorithm>
 #include "BusStop.h"
 
 
 
 BusStop::BusStop(double avg_interarrival_time,
-    double avg_bus_headway, bool isterminal)
+    double avg_bus_headway, bool isterminal,int freeSeats)
     : avg_interarrival_time(avg_interarrival_time),
-    avg_bus_headway(avg_bus_headway), isTerminal(isterminal),
+    avg_bus_headway(avg_bus_headway), isTerminal(isterminal),freeSeats(freeSeats),
     Passengers()
 {
     if (avg_interarrival_time <= 0)
         throw std::invalid_argument("The average passenger arrival time must be greater than zero");
     if (avg_bus_headway <= 0)
         throw std::invalid_argument("The average minibus headway must be greater than zero");
+    if (freeSeats < 0)
+        throw std::invalid_argument("The minibus capacity cannot be negative");
 }
 
 void BusStop::ArrivePassenger(double arrivalTime)
@@ -23,6 +24,8 @@ void BusStop::ArrivePassenger(double arrivalTime)
     Passenger passenger(arrivalTime);
     Passengers.push(passenger);
     PassengerCount++;
+    MaxQueueLength = std::max(MaxQueueLength,
+        static_cast<int>(Passengers.size()));
 }
 
 void BusStop::BoardPassengers(Minibus& minibus)
@@ -46,9 +49,7 @@ void BusStop::BoardPassengers(Minibus& minibus)
 
 void BusStop::ArriveMinibus(double arrivalTime)
 {
-    int freeSeats = std::rand() % 17;
-
-    Minibus minibus(freeSeats,arrivalTime);
+    Minibus minibus(freeSeats, arrivalTime);
     MinibusCount++;
 
     if (!isTerminal)
@@ -67,7 +68,9 @@ double BusStop::CalculateAverageWaitingTime() const
 
 void BusStop::RunSimulation(double simulationDuration)
 {
-    double currentTime = 0;
+    if (simulationDuration <= 0)
+        throw std::invalid_argument("Simulation duration must be greater than zero.");
+
     double nextPassengerArrival = avg_interarrival_time;
     double nextMinibusArrival = avg_bus_headway;
 
@@ -78,8 +81,7 @@ void BusStop::RunSimulation(double simulationDuration)
             if (nextMinibusArrival > simulationDuration)
                 break;
             
-            currentTime = nextMinibusArrival;
-            ArriveMinibus(currentTime);
+            ArriveMinibus(nextMinibusArrival);
             
             nextMinibusArrival += avg_bus_headway;
         }
@@ -87,8 +89,7 @@ void BusStop::RunSimulation(double simulationDuration)
         {
             if (nextPassengerArrival > simulationDuration)
                 break;
-            currentTime = nextPassengerArrival;
-            ArrivePassenger(currentTime);
+            ArrivePassenger(nextPassengerArrival);
 
             nextPassengerArrival += avg_interarrival_time;
         }
@@ -112,17 +113,32 @@ int BusStop::GetMinibusCount() const
 
 void BusStop::DisplayStatistics() const
 {
-    std::cout << "Passengers: " << PassengerCount << std::endl;
-    std::cout << "Boarded: " << BoardingCount << std::endl;
-    std::cout << "Waiting: " << PassengerCount - BoardingCount << std::endl;
-    std::cout << "Minibuses: " << MinibusCount << std::endl;
-    try
+    std::cout << "Total passengers: " << PassengerCount << std::endl;
+    std::cout << "Boarded passengers: " << BoardingCount << std::endl;
+    std::cout << "Waiting passengers: " << PassengerCount - BoardingCount << std::endl;
+
+    if (PassengerCount > 0)
+    {
+        double servedPercentage =
+            static_cast<double>(BoardingCount) / PassengerCount * 100.0;
+        std::cout << "Served percentage: " << servedPercentage << "%" << std::endl;
+    }
+    else
+    {
+        std::cout << "Served percentage: 0%" << std::endl;
+    }
+
+    std::cout << "Minibuses arrived: " << MinibusCount << std::endl;
+    std::cout << "Maximum queue length: " << MaxQueueLength << std::endl;
+    std::cout << "Total waiting time: " << TotalWaitingTime << " minutes" << std::endl;
+
+    if (BoardingCount > 0)
     {
         std::cout << "Average waiting time: "
-            << CalculateAverageWaitingTime() << std::endl;
+            << CalculateAverageWaitingTime() << " minutes" << std::endl;
     }
-    catch (const std::runtime_error& error)
+    else
     {
-        std::cout << error.what() << std::endl;
+        std::cout << "Average waiting time: N/A (no passengers boarded)" << std::endl;
     }
 }
