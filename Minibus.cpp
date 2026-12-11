@@ -24,7 +24,7 @@ void Minibus::UseSeat()
 {
 	if (freeSeats > 0)
 		freeSeats--;
-}
+  }
 
 
 
