@@ -3,8 +3,6 @@
 #include <algorithm>
 #include "BusStop.h"
 
-
-
 BusStop::BusStop(double avg_interarrival_time,
     double avg_bus_headway, bool isterminal,int freeSeats)
     : avg_interarrival_time(avg_interarrival_time),
@@ -83,6 +81,14 @@ void BusStop::RunSimulation(double simulationDuration)
     if (simulationDuration <= 0)
         throw std::invalid_argument("Simulation duration must be greater than zero.");
 
+    if (hasRun)
+        throw std::logic_error("Simulation has already been run.");
+
+    hasRun = true;
+    
+    if (simulationDuration <= 0)
+        throw std::invalid_argument("Simulation duration must be greater than zero.");
+
     double nextPassengerArrival = avg_interarrival_time;
     double nextMinibusArrival = avg_bus_headway;
 
@@ -129,7 +135,7 @@ void BusStop::DisplayStatistics() const
     std::cout << "\n========== SIMULATION RESULTS ==========\n";
     std::cout << "Total passengers: " << PassengerCount << std::endl;
     std::cout << "Boarded passengers: " << BoardingCount << std::endl;
-    std::cout << "Waiting passengers: " << PassengerCount - BoardingCount << std::endl;
+    std::cout << "Waiting passengers: " << Passengers.size() << std::endl;
 
     if (PassengerCount > 0)
     {

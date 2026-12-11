@@ -56,6 +56,7 @@ int main()
                         {
                             cout << "\n========== SIMULATION EVENTS ==========\n";
                             stop.RunSimulation(duration);
+                            stop.RunSimulation(duration);
                             stop.DisplayStatistics();
                             break;
                         }

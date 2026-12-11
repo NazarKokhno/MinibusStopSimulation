@@ -19,6 +19,7 @@ private:
     int MaxQueueLength = 0;
 
     bool isTerminal;
+    bool hasRun;
 public:
     BusStop(double avg_interarrival_time,
         double avg_bus_headway, bool isterminal,int freeSeats);
