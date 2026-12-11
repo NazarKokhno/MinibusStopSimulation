@@ -14,11 +14,11 @@ int main()
         int MinibusCapacity;
 
 
-        cout << "\n===== MINIBUS STOP SIMULATION =====" << endl;
-        cout << "Passenger interval: ";
+        cout << "\n========== MINIBUS STOP SIMULATION ==========\n";
+        cout << "Passenger arrival interval: ";
         if (!(cin >> PassengerInterval))
             throw invalid_argument("Invalid passenger interval.");
-        cout << "Minibus interval: ";
+        cout << "Minibus arrival interval: ";
         if (!(cin >> MinibusInterval))
             throw invalid_argument("Invalid minibus interval.");
         cout << "Simulation duration: ";
@@ -29,8 +29,7 @@ int main()
             throw invalid_argument("Invalid minibus capacity.");
         BusStop stop(PassengerInterval, MinibusInterval, false, MinibusCapacity);
 
-        cout << "\n ===== RESULTS ===== \n";
-
+        cout << "\n========== SIMULATION EVENTS ==========\n";
         stop.RunSimulation(duration);
         stop.DisplayStatistics();
     }

@@ -26,6 +26,9 @@ void BusStop::ArrivePassenger(double arrivalTime)
     PassengerCount++;
     MaxQueueLength = std::max(MaxQueueLength,
         static_cast<int>(Passengers.size()));
+
+    std::cout << "[Time " << arrivalTime << "] Passenger arrived. Waiting: "
+        << Passengers.size() << std::endl;
 }
 
 void BusStop::BoardPassengers(Minibus& minibus)
@@ -51,11 +54,20 @@ void BusStop::ArriveMinibus(double arrivalTime)
 {
     Minibus minibus(freeSeats, arrivalTime);
     MinibusCount++;
+    
+    int BoardedPassengers = BoardingCount;
+
+    std::cout << "[Time " << arrivalTime << "] Minibus arrived." << std::endl;
 
     if (!isTerminal)
     {
         BoardPassengers(minibus);
+        std::cout << "  Boarded: "
+            << BoardingCount - BoardedPassengers << std::endl;
+        std::cout << "  Still waiting: " << Passengers.size() << std::endl;
     }
+    else
+        std::cout << "  Terminal stop: boarding is not available." << std::endl;
 }
 
 double BusStop::CalculateAverageWaitingTime() const
@@ -91,6 +103,7 @@ void BusStop::RunSimulation(double simulationDuration)
                 break;
             ArrivePassenger(nextPassengerArrival);
 
+
             nextPassengerArrival += avg_interarrival_time;
         }
     }
@@ -113,6 +126,7 @@ int BusStop::GetMinibusCount() const
 
 void BusStop::DisplayStatistics() const
 {
+    std::cout << "\n========== SIMULATION RESULTS ==========\n";
     std::cout << "Total passengers: " << PassengerCount << std::endl;
     std::cout << "Boarded passengers: " << BoardingCount << std::endl;
     std::cout << "Waiting passengers: " << PassengerCount - BoardingCount << std::endl;
