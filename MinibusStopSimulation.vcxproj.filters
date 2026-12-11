@@ -32,9 +32,6 @@
     <ClInclude Include="Passenger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Queue.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Minibus.h">
       <Filter>Header Files</Filter>
     </ClInclude>

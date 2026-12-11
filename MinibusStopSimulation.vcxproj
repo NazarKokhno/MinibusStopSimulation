@@ -148,7 +148,6 @@
     <ClInclude Include="BusStop.h" />
     <ClInclude Include="Minibus.h" />
     <ClInclude Include="Passenger.h" />
-    <ClInclude Include="Queue.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
