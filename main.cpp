@@ -44,7 +44,10 @@ int main()
                     cout << "Travel time between stops: ";
                     if (!(cin >> travelTime))
                         throw invalid_argument("Invalid travel time.");
-                   
+                   if (travelTime > duration)
+                       throw invalid_argument("Travel time must not exceed simulation duration.");
+
+
                     BusStop stop1(PassengerInterval, MinibusInterval, false, MinibusCapacity);
                     BusStop stop2(PassengerInterval, MinibusInterval, false, MinibusCapacity);
 
