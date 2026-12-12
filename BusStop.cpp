@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include <algorithm>
 #include "BusStop.h"
+#include <fstream>
 
 BusStop::BusStop(double avg_interarrival_time,
     double avg_bus_headway, bool isterminal,int freeSeats)
@@ -166,4 +167,42 @@ void BusStop::DisplayStatistics() const
     {
         std::cout << "Average waiting time: N/A (no passengers boarded)" << std::endl;
     }
+}
+
+void BusStop::ExportStatisticsToFile(const std::string& filename,const std::string& stopName) const
+{
+    std::ofstream file(filename, std::ios::app);
+    if (!file.is_open())
+        throw std::runtime_error("Failed to open file for writing.");
+
+    file << "\n========== " << stopName << " ==========\n";
+    file << "Total passengers: " << PassengerCount << std::endl;
+    file << "Boarded passengers: " << BoardingCount << std::endl;
+    file << "Waiting passengers: " << Passengers.size() << std::endl;
+
+    if (PassengerCount > 0)
+    {
+        double servedPercentage =
+            static_cast<double>(BoardingCount) / PassengerCount * 100.0;
+        file << "Served percentage: " << servedPercentage << "%" << std::endl;
+    }
+    else
+    {
+        file << "Served percentage: 0%" << std::endl;
+    }
+
+    file << "Minibuses arrived: " << MinibusCount << std::endl;
+    file << "Maximum queue length: " << MaxQueueLength << std::endl;
+    file << "Total waiting time: " << TotalWaitingTime << " minutes" << std::endl;
+
+    if (BoardingCount > 0)
+    {
+        file << "Average waiting time: "
+            << CalculateAverageWaitingTime() << " minutes" << std::endl;
+    }
+    else
+    {
+        file << "Average waiting time: N/A (no passengers boarded)" << std::endl;
+    }
+
 }

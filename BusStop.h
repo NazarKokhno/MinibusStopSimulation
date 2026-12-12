@@ -2,7 +2,7 @@
 #include <queue>
 #include "Passenger.h"
 #include "Minibus.h"
-
+#include <string>
 
 class BusStop
 {
@@ -41,5 +41,8 @@ public:
     int GetMinibusCount() const;
 
     void DisplayStatistics() const;
-    
+
+    void ExportStatisticsToFile(const std::string& filename,const std::string& stopName) const;
+        
+
 };

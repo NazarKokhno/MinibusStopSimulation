@@ -51,6 +51,7 @@ int main()
                     
                     int choice2;
                     cout << "\n1. Show results" << endl;
+                    cout << "2. Export results to file" << endl;
                     cout << "0. Back to main menu" << endl;
                     cout << "Your choice: ";
                     if (!(cin >> choice2))
@@ -66,7 +67,15 @@ int main()
                             stop2.DisplayStatistics();
                             break;
                         }
-
+                        case 2:
+                        {
+                            stop1.RunSimulation(stop2, duration, travelTime);
+                            stop1.ExportStatisticsToFile("statistics.txt", "Stop 1");
+                            stop2.ExportStatisticsToFile("statistics.txt", "Stop 2");
+                            cout << "Statistics saved to statistics.txt" << endl;
+                            break;
+                        }
+                        
                         case 0:
                         {
                             break;
@@ -77,7 +86,6 @@ int main()
                             break;
                         }
                     }
-
                     break;
                 }
                 
