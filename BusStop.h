@@ -40,7 +40,7 @@ public:
     int GetBoardingCount() const;
     int GetMinibusCount() const;
 
-    void DisplayStatistics() const;
+    void DisplayStatistics(const std::string& stopName) const;
 
     void ExportStatisticsToFile(const std::string& filename,const std::string& stopName) const;
         

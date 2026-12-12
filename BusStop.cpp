@@ -136,9 +136,9 @@ int BusStop::GetMinibusCount() const
     return MinibusCount;
 }
 
-void BusStop::DisplayStatistics() const
+void BusStop::DisplayStatistics(const std::string& stopName) const
 {
-    std::cout << "\n========== SIMULATION RESULTS ==========\n";
+    std::cout << "\n========== " << stopName << " ==========\n";
     std::cout << "Total passengers: " << PassengerCount << std::endl;
     std::cout << "Boarded passengers: " << BoardingCount << std::endl;
     std::cout << "Waiting passengers: " << Passengers.size() << std::endl;

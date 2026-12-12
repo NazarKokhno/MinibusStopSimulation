@@ -66,8 +66,8 @@ int main()
                         {
                             cout << "\n========== SIMULATION EVENTS ==========\n";
                             stop1.RunSimulation(stop2, duration, travelTime);
-                            stop1.DisplayStatistics();
-                            stop2.DisplayStatistics();
+                            stop1.DisplayStatistics("Stop 1");
+                            stop2.DisplayStatistics("Stop 2");
                             break;
                         }
                         case 2:
