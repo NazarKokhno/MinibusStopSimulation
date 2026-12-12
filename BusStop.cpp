@@ -48,24 +48,24 @@ void BusStop::BoardPassengers(Minibus& minibus)
     
 }
 
-void BusStop::ArriveMinibus(double arrivalTime)
+void BusStop::ArriveMinibus(Minibus& minibus)
 {
-    Minibus minibus(freeSeats, arrivalTime);
+    double arrivalTime = minibus.GetArrivalTime();
     MinibusCount++;
-    
-    int BoardedPassengers = BoardingCount;
+
+    int boardedBefore = BoardingCount;
 
     std::cout << "[Time " << arrivalTime << "] Minibus arrived." << std::endl;
 
     if (!isTerminal)
     {
         BoardPassengers(minibus);
-        std::cout << "  Boarded: "
-            << BoardingCount - BoardedPassengers << std::endl;
-        std::cout << "  Still waiting: " << Passengers.size() << std::endl;
+        std::cout << " Boarded: "
+            << BoardingCount - boardedBefore << std::endl;
+        std::cout << " Still waiting: " << Passengers.size() << std::endl;
     }
     else
-        std::cout << "  Terminal stop: boarding is not available." << std::endl;
+        std::cout << " Terminal stop: boarding is not available." << std::endl;
 }
 
 double BusStop::CalculateAverageWaitingTime() const
@@ -76,7 +76,7 @@ double BusStop::CalculateAverageWaitingTime() const
     return TotalWaitingTime / BoardingCount;
 }
 
-void BusStop::RunSimulation(double simulationDuration)
+void BusStop::RunSimulation(BusStop& secondStop, double simulationDuration, double travelTime)
 {
     if (simulationDuration <= 0)
         throw std::invalid_argument("Simulation duration must be greater than zero.");
@@ -86,33 +86,38 @@ void BusStop::RunSimulation(double simulationDuration)
 
     hasRun = true;
     
-    if (simulationDuration <= 0)
-        throw std::invalid_argument("Simulation duration must be greater than zero.");
-
     double nextPassengerArrival = avg_interarrival_time;
     double nextMinibusArrival = avg_bus_headway;
 
-    while (std::min(nextPassengerArrival, nextMinibusArrival) <= simulationDuration)
+    while (nextPassengerArrival <= nextMinibusArrival &&
+        nextPassengerArrival <= simulationDuration)
     {
-        if (nextPassengerArrival > nextMinibusArrival)
-        {
-            if (nextMinibusArrival > simulationDuration)
-                break;
-            
-            ArriveMinibus(nextMinibusArrival);
-            
-            nextMinibusArrival += avg_bus_headway;
-        }
-        else
-        {
-            if (nextPassengerArrival > simulationDuration)
-                break;
             ArrivePassenger(nextPassengerArrival);
-
-
             nextPassengerArrival += avg_interarrival_time;
-        }
     }
+
+    if (nextMinibusArrival > simulationDuration)
+        return;
+
+    Minibus bus(freeSeats, nextMinibusArrival);
+    ArriveMinibus(bus);
+
+    double arrivalAtSecondStop = nextMinibusArrival + travelTime;
+
+    if (arrivalAtSecondStop > simulationDuration)
+        return;
+
+    double nextSecondPassengerArrival =
+        secondStop.avg_interarrival_time;
+
+    while (nextSecondPassengerArrival <= arrivalAtSecondStop)
+    {
+        secondStop.ArrivePassenger(nextSecondPassengerArrival);
+        nextSecondPassengerArrival += secondStop.avg_interarrival_time;
+    }
+
+    bus.SetArrivalTime(arrivalAtSecondStop);
+    secondStop.ArriveMinibus(bus);
 }
 
 int BusStop::GetPassengerCount() const

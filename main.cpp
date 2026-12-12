@@ -14,7 +14,7 @@ int main()
     {
         try
         {
-            cout << "1. New simulation" << endl;
+            cout << "\n1. New simulation" << endl;
             cout << "0. Exit" << endl;
             cout << "Your choice: ";
             cin >> choice;
@@ -27,6 +27,7 @@ int main()
                     double MinibusInterval;
                     double duration;
                     int MinibusCapacity;
+                    double travelTime;
 
                     cout << "Passenger arrival interval: ";
                     if (!(cin >> PassengerInterval))
@@ -40,7 +41,12 @@ int main()
                     cout << "Minibus capacity: ";
                     if (!(cin >> MinibusCapacity))
                         throw invalid_argument("Invalid minibus capacity.");
-                    BusStop stop(PassengerInterval, MinibusInterval, false, MinibusCapacity);
+                    cout << "Travel time between stops: ";
+                    if (!(cin >> travelTime))
+                        throw invalid_argument("Invalid travel time.");
+                   
+                    BusStop stop1(PassengerInterval, MinibusInterval, false, MinibusCapacity);
+                    BusStop stop2(PassengerInterval, MinibusInterval, false, MinibusCapacity);
 
                     
                     int choice2;
@@ -55,9 +61,9 @@ int main()
                         case 1:
                         {
                             cout << "\n========== SIMULATION EVENTS ==========\n";
-                            stop.RunSimulation(duration);
-                            stop.RunSimulation(duration);
-                            stop.DisplayStatistics();
+                            stop1.RunSimulation(stop2, duration, travelTime);
+                            stop1.DisplayStatistics();
+                            stop2.DisplayStatistics();
                             break;
                         }
 
@@ -95,5 +101,6 @@ int main()
         }
     } while (choice != 0);
 
+ 
     return 0;
 }

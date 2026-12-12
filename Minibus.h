@@ -12,4 +12,12 @@ public:
 	double GetArrivalTime() const;
 
 	void UseSeat();
+	
+	void SetArrivalTime(double arrivalTime)
+	{
+		if(arrivalTime < 0)
+			throw std::invalid_argument("Minibus arrival time cannot be negative");
+		this->arrivalTime = arrivalTime;
+	}
+
 };

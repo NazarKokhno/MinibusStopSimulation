@@ -19,7 +19,7 @@ private:
     int MaxQueueLength = 0;
 
     bool isTerminal;
-    bool hasRun;
+    bool hasRun = false;
 public:
     BusStop(double avg_interarrival_time,
         double avg_bus_headway, bool isterminal,int freeSeats);
@@ -30,11 +30,11 @@ public:
     
     void BoardPassengers(Minibus& minibus);
 
-    void ArriveMinibus(double arrivalTime);
+    void ArriveMinibus(Minibus& minibus);
   
     double CalculateAverageWaitingTime() const;
     
-    void RunSimulation(double simulationDuration);
+    void RunSimulation(BusStop& secondStop, double simulationDuration,double travelTime);
 
     int GetPassengerCount() const;
     int GetBoardingCount() const;
