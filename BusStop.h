@@ -26,11 +26,11 @@ public:
     BusStop& operator=(const BusStop&) = delete;
     BusStop(const BusStop&) = delete;
     
-    void ArrivePassenger(double arrivalTime);
-    
+    void ArrivePassenger(double arrivalTime, const std::string& stopName);
+
     void BoardPassengers(Minibus& minibus);
 
-    void ArriveMinibus(Minibus& minibus);
+    void ArriveMinibus(Minibus& minibus, const std::string& stopName);
   
     double CalculateAverageWaitingTime() const;
     
