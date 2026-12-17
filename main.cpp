@@ -6,8 +6,9 @@ using namespace std;
 
 int main()
 {
-    cout << "\n========== MINIBUS STOP SIMULATION ==========\n";
+    srand(time(nullptr));
 
+    cout << "\n========== MINIBUS STOP SIMULATION ==========\n";
     int choice;
 
     do
@@ -51,7 +52,7 @@ int main()
                     BusStop stop1(PassengerInterval, MinibusInterval, false, MinibusCapacity);
                     BusStop stop2(PassengerInterval, MinibusInterval, false, MinibusCapacity);
 
-                    
+
                     int choice2;
                     cout << "\n1. Show results" << endl;
                     cout << "2. Export results to file" << endl;

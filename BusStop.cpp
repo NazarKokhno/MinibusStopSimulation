@@ -3,6 +3,8 @@
 #include <algorithm>
 #include "BusStop.h"
 #include <fstream>
+#include <cstdlib>
+#include <ctime>
 
 BusStop::BusStop(double avg_interarrival_time,
     double avg_bus_headway, bool isterminal,int freeSeats)
@@ -135,12 +137,12 @@ void BusStop::RunSimulation(BusStop& secondStop, double simulationDuration, doub
         {
         case Event::PassengerAtFirstStop:
             ArrivePassenger(eventTime, "Stop 1");
-            nextPassengerAtFirstStop += avg_interarrival_time;
+            nextPassengerAtFirstStop += avg_interarrival_time * (0.9 + (rand() % 21) / 100.0);
             break;
 
         case Event::PassengerAtSecondStop:
             secondStop.ArrivePassenger(eventTime, "Stop 2");
-            nextPassengerAtSecondStop += secondStop.avg_interarrival_time;
+            nextPassengerAtSecondStop += secondStop.avg_interarrival_time * (0.9 + (rand() % 21) / 100.0);
             break;
 
         case Event::MinibusAtFirstStop:
